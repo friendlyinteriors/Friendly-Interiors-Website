@@ -5,7 +5,7 @@
 - Project: "Friendly Interiors" — an imported static website for an interior design business.
 - Pages: `index.html` (homepage), `services.html`, `projects.html`, `studio.html`, `contact.html`.
 - Homepage sections: hero slideshow, services, projects, process.
-- Owner treats the project as read-only during inspection; preservation of all existing files and images is a standing constraint.
+- Owner wants the existing site viewable in Bolt Preview with `index.html` as the homepage; preservation of all existing files, images, styling, and pages is a standing constraint.
 
 ## Brand personality & voice
 
@@ -20,12 +20,12 @@
 
 ## Decisions, constraints & rationale
 
-- Plain static HTML/CSS/JS — no build step, no framework, no `package.json` needed.
-- An "npm error ENOENT / package.json" message in the terminal is harmless and unrelated; no dependencies should be installed.
-- Do not modify, delete, replace, or install anything in the project.
+- Plain static HTML/CSS/JS — no build step, no framework originally.
+- Preview was unavailable because the project lacked `package.json` (source of earlier npm ENOENT errors). Resolution: added a minimal `package.json` defining a preview/static server with `index.html` as entry, plus a preview server tool — the only two additions permitted.
+- All five pages and all images verified via a test render; temporary build output removed afterward.
+- Do not modify, delete, overwrite, or redesign any pre-existing website content, images, styling, or pages.
 
 ## Open questions & assumptions
 
-- Assumed preview loads `index.html` as entry point automatically (Bolt Preview panel).
 - No build tooling or CMS inferred; confirm if the owner later wants dynamic features.
 - No authentication or secure storage involved in this project so far.
