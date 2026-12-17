@@ -1262,3 +1262,39 @@ html.js body.home [data-reveal].is-visible {
   }
   body.home .hero-image.is-active { animation: none; }
 }
+
+/* Clear, modern photo treatment — homepage-scoped: remove the muting grade and darkening wash. */
+body.home .hero-image,
+body.home .home-projects img,
+body.home .preview-photo img,
+body.home .premium-gallery-grid figure img,
+body.home .editorial-split figure img,
+body.home .process-visuals img {
+  filter: saturate(1.02) contrast(1.03) brightness(1.04);
+}
+body.home .home-projects article:hover img,
+body.home .preview-photo:hover img,
+body.home .premium-gallery-grid figure:hover img {
+  filter: saturate(1.06) contrast(1.05) brightness(1.07);
+}
+body.home .preview-photo::after,
+body.home .project-photo::after,
+body.home .premium-gallery-grid figure::after,
+body.home .story-image::after {
+  content: none;
+}
+body.home .home-projects img,
+body.home .preview-photo img,
+body.home .premium-gallery-grid figure img {
+  transform: none;
+}
+body.home .home-projects article:hover img,
+body.home .preview-photo:hover img,
+body.home .premium-gallery-grid figure:hover img {
+  transform: scale(1.02);
+}
+body.home .hero::before {
+  background:
+    linear-gradient(180deg, rgba(9, 9, 9, 0.42) 0%, rgba(9, 9, 9, 0.1) 45%, rgba(9, 9, 9, 0.66) 100%),
+    linear-gradient(100deg, rgba(9, 9, 9, 0.38) 0%, rgba(9, 9, 9, 0.1) 55%, rgba(9, 9, 9, 0) 100%);
+}
