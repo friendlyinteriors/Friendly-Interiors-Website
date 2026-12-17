@@ -1183,3 +1183,82 @@ html { scroll-padding-top: 124px; }
   .site-header .brand small { font-size: 6px; letter-spacing: 1.2px; }
   .site-header .menu-toggle { padding-inline: 9px; gap: 8px; }
 }
+
+/* Homepage modernization pass — scoped to body.home so every other page keeps its current look. */
+body.home { font-family: "Inter", Arial, Helvetica, sans-serif; }
+body.home :is(h1, h2, h3) { font-family: "Fraunces", Georgia, serif; }
+body.home .metric-number, body.home .button, body.home .hero-caption { font-family: "Fraunces", Georgia, serif; }
+body.home .hero h1 { font-weight: 500; letter-spacing: -0.015em; }
+body.home .hero-card .eyebrow { letter-spacing: 2.4px; }
+body.home .section-heading h2, body.home .heading-row h2 { letter-spacing: -0.02em; }
+
+/* Cinematic hero: taller stage, deeper graded light and a slow settle on each photograph. */
+body.home .hero {
+  min-height: clamp(640px, 92svh, 940px);
+  align-items: center;
+  padding-top: 120px;
+}
+body.home .hero::before {
+  background:
+    linear-gradient(180deg, rgba(9, 9, 9, 0.62) 0%, rgba(9, 9, 9, 0.2) 42%, rgba(9, 9, 9, 0.84) 100%),
+    linear-gradient(100deg, rgba(9, 9, 9, 0.55) 0%, rgba(9, 9, 9, 0.16) 55%, rgba(9, 9, 9, 0) 100%);
+}
+body.home .hero-image { transition: opacity 1.2s ease; }
+body.home .hero-image.is-active { animation: home-hero-zoom 9s ease-out forwards; }
+@keyframes home-hero-zoom {
+  from { transform: scale(1.07); }
+  to { transform: scale(1.01); }
+}
+body.home .hero-card { width: min(640px, 100%); }
+
+@media (max-width: 760px) {
+  body.home .hero { min-height: 88svh; padding-top: 96px; }
+  body.home .hero h1 { font-size: clamp(34px, 9.5vw, 42px); }
+}
+
+/* Refined cards: quieter rest state, a confident lift and a gold underline that draws in. */
+body.home .pathway-grid article,
+body.home .home-projects article,
+body.home .capability-grid article,
+body.home .process-grid li,
+body.home .metric-item {
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+body.home .pathway-grid article:hover,
+body.home .home-projects article:hover,
+body.home .capability-grid article:hover,
+body.home .process-grid li:hover {
+  transform: translateY(-6px);
+  border-color: rgba(232, 182, 62, 0.75);
+  box-shadow: 0 24px 48px rgba(16, 16, 16, 0.12);
+}
+body.home .home-projects h3 a {
+  padding-bottom: 3px;
+  background-image: linear-gradient(90deg, var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  background-position: left bottom;
+  transition: background-size 0.35s ease;
+}
+body.home .home-projects article:hover h3 a { background-size: 100% 1px; }
+body.home .pathway-grid .tag, body.home .capability-grid article > span { letter-spacing: 2.2px; }
+
+/* Scroll-in reveals: hidden state only exists once the script has tagged elements. */
+html.js body.home [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+html.js body.home [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js body.home [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  body.home .hero-image.is-active { animation: none; }
+}

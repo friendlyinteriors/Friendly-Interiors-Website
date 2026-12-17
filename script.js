@@ -169,3 +169,53 @@ if (heroImages.length && heroDots.length) {
 
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+if (
+  document.body.classList.contains('home') &&
+  'IntersectionObserver' in window &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  document.documentElement.classList.add('js');
+  const revealSelector = [
+    '.hero-card > *',
+    '.metric-item',
+    '.trust-strip > div',
+    '.section-heading',
+    '.heading-row',
+    '.pathway-grid article',
+    '.home-projects article',
+    '.editorial-split figure',
+    '.editorial-split > div',
+    '.premium-gallery-grid figure',
+    '.capability-note',
+    '.capability-grid article',
+    '.process-visuals img',
+    '.process-grid li',
+    '.compact-note',
+    '.advertise-strip > div',
+    '.closing-cta > div'
+  ].join(', ');
+  const revealElements = [...document.querySelectorAll(revealSelector)];
+  revealElements.forEach(element => {
+    element.setAttribute('data-reveal', '');
+    const group = element.parentElement
+      ? [...element.parentElement.children].filter(child => child.hasAttribute('data-reveal'))
+      : [];
+    element.dataset.revealDelay = String(Math.min(Math.max(group.indexOf(element), 0), 5) * 90);
+  });
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const element = entry.target;
+      revealObserver.unobserve(element);
+      window.setTimeout(() => {
+        element.classList.add('is-visible');
+        window.setTimeout(() => {
+          element.classList.remove('is-visible');
+          element.removeAttribute('data-reveal');
+        }, 900);
+      }, Number(element.dataset.revealDelay));
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  revealElements.forEach(element => revealObserver.observe(element));
+}
