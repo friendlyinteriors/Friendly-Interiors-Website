@@ -2,30 +2,34 @@
 
 ## Product intent & audience
 
-- Project: "Friendly Interiors" — an imported static website for an interior design business.
+- Project: "Friendly Interiors" — imported static website for an interior design business.
 - Pages: `index.html` (homepage), `services.html`, `projects.html`, `studio.html`, `contact.html`.
 - Homepage sections: hero slideshow, services, projects, process.
-- Owner wants the existing site viewable in Bolt Preview with `index.html` as the homepage; preservation of all existing files, images, styling, and pages is a standing constraint.
+- Owner wants the site viewable in Bolt Preview with `index.html` as the homepage; preservation of all existing files, images, styling, and pages is a standing constraint.
+- Current active request: modernize the homepage (new typography, cinematic hero, refined cards, scroll-in animations) without touching other pages.
 
 ## Brand personality & voice
 
-- Inferred friendly, approachable tone consistent with the "Friendly Interiors" name; professional interior-design presentation.
+- Friendly, approachable tone consistent with the name; professional interior-design presentation.
 
 ## Visual design & UX direction
 
-- Static multi-page site with one shared stylesheet (`style.css`) and one script (`script.js`).
-- `images/` directory holds all referenced photography — no modifications allowed.
-- Navigation: Services, Projects, Our Studio, Contact.
-- Homepage includes a hero slideshow (script-driven), suggesting light JS interactions only.
+- Existing palette: warm ivory/gold with serif headings; script-driven hero slideshow.
+- Modernization direction (in progress): Fraunces (refined serif) for headings + Inter (sans) for body — already loaded on the homepage; homepage is marked (class/attribute) so homepage-specific styling can target it without affecting other pages.
+- Planned but not yet applied: taller cinematic hero with smooth motion effects, refined service/project cards, gentle scroll-in animations.
+- Static multi-page site with shared `style.css` and `script.js`; `images/` holds all photography — no modifications allowed.
+- Navigation: Services, Projects, Our Studio, Contact. Light JS interactions only.
 
 ## Decisions, constraints & rationale
 
 - Plain static HTML/CSS/JS — no build step, no framework originally.
-- Preview was unavailable because the project lacked `package.json` (source of earlier npm ENOENT errors). Resolution: added a minimal `package.json` defining a preview/static server with `index.html` as entry, plus a preview server tool — the only two additions permitted.
-- All five pages and all images verified via a test render; temporary build output removed afterward.
-- Do not modify, delete, overwrite, or redesign any pre-existing website content, images, styling, or pages.
+- Preview required a minimal `package.json` (defining a preview/static server with `index.html` as entry) plus a preview server tool — the only two additions permitted; this fixed earlier npm ENOENT errors.
+- All five pages and images verified via a test render; temporary build output removed afterward.
+- Do not modify, delete, overwrite, or redesign any pre-existing website content, images, styling, or pages other than the homepage upgrade the owner requested.
+- Homepage upgrade delivered in stages: fonts + homepage marker are in place; visual styles/animations deliberately deferred to a follow-up run so the site remains working.
 
 ## Open questions & assumptions
 
+- Remaining homepage work: apply new hero treatment, refined cards, and scroll-in animations to stylesheet/script (owner told to ask for "continue the modern homepage").
 - No build tooling or CMS inferred; confirm if the owner later wants dynamic features.
 - No authentication or secure storage involved in this project so far.
