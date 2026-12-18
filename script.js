@@ -219,3 +219,78 @@ if (
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   revealElements.forEach(element => revealObserver.observe(element));
 }
+
+if (!document.querySelector('#booking-dialog')) {
+  const bookingDialog = document.createElement('dialog');
+  bookingDialog.id = 'booking-dialog';
+  bookingDialog.className = 'booking-dialog';
+  bookingDialog.innerHTML = `
+    <div class="booking-panel">
+      <button type="button" class="booking-close" aria-label="Close the booking form">✕</button>
+      <p class="eyebrow">Book a consultation</p>
+      <h2>Let's plan your space together.</h2>
+      <p class="booking-lede">Tell us a little about your project and preferred timing. We'll confirm your appointment on WhatsApp.</p>
+      <form id="booking-form">
+        <div class="form-grid">
+          <label>Name<input name="name" type="text" required autocomplete="name" placeholder="Your full name"></label>
+          <label>Phone or WhatsApp number<input name="phone" type="tel" required autocomplete="tel" placeholder="e.g. 0724 507 910"></label>
+        </div>
+        <div class="form-grid">
+          <label>Location<input name="location" type="text" required placeholder="e.g. Nairobi, Kenya"></label>
+          <label>Project type<select name="service">
+            <option value="Residential interior design">Residential interior design</option>
+            <option value="Commercial interior design">Commercial interior design</option>
+            <option value="Renovation &amp; fit-out">Renovation &amp; fit-out</option>
+            <option value="Consultation only">Consultation only</option>
+            <option value="Other">Other</option>
+          </select></label>
+        </div>
+        <div class="form-grid">
+          <label>Preferred date<input name="date" type="date" required></label>
+          <label>Preferred time<select name="time">
+            <option value="Morning (9am - 12pm)">Morning (9am - 12pm)</option>
+            <option value="Afternoon (12pm - 4pm)">Afternoon (12pm - 4pm)</option>
+            <option value="Evening (4pm - 7pm)">Evening (4pm - 7pm)</option>
+          </select></label>
+        </div>
+        <label>What would you like to discuss?<textarea name="notes" rows="3" placeholder="Rooms, ideas, budget, anything helpful."></textarea></label>
+        <p class="form-note">We'll review your request and confirm the exact appointment time on WhatsApp at <strong>+254 724 507 910</strong>.</p>
+        <button class="button" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
+      </form>
+    </div>`;
+  document.body.append(bookingDialog);
+
+  const bookingForm = bookingDialog.querySelector('#booking-form');
+  const openBooking = () => {
+    if (typeof bookingDialog.showModal === 'function') bookingDialog.showModal();
+    else bookingDialog.setAttribute('open', '');
+  };
+  document.querySelectorAll('[data-open-booking]').forEach(trigger => {
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      openBooking();
+    });
+  });
+  bookingDialog.querySelector('.booking-close').addEventListener('click', () => bookingDialog.close());
+  bookingDialog.addEventListener('click', event => {
+    if (event.target === bookingDialog) bookingDialog.close();
+  });
+  bookingForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(bookingForm);
+    const read = name => String(data.get(name) || '').trim();
+    const message = [
+      'Hello Friendly Interiors, I would like to book a consultation.',
+      `Name: ${read('name')}`,
+      `Phone: ${read('phone')}`,
+      `Location: ${read('location')}`,
+      `Project type: ${read('service')}`,
+      `Preferred date: ${read('date')}`,
+      `Preferred time: ${read('time')}`,
+      `Notes: ${read('notes') || 'To discuss.'}`
+    ].join('\n');
+    window.open(`https://wa.me/254724507910?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    bookingDialog.close();
+    bookingForm.reset();
+  });
+}

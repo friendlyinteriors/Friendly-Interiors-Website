@@ -1216,6 +1216,106 @@ html { scroll-padding-top: 124px; }
   .site-footer { padding-bottom: 95px; }
 }
 
+/* Consultation booking popup: shared across all pages, opened by any [data-open-booking] trigger. */
+.booking-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(86dvh, 820px);
+  padding: 0;
+  border: 1px solid rgba(223, 207, 170, 0.9);
+  border-radius: 18px;
+  background: var(--ivory);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(16, 16, 16, 0.35);
+  overflow: auto;
+}
+.booking-dialog::backdrop {
+  background: rgba(16, 16, 16, 0.55);
+  backdrop-filter: blur(3px);
+}
+.booking-panel {
+  position: relative;
+  padding: clamp(26px, 5vw, 40px);
+  display: grid;
+  gap: 14px;
+}
+.booking-panel h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.booking-lede { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.booking-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 14px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.booking-close:hover { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
+.booking-dialog .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.booking-dialog label { display: grid; gap: 7px; font-size: 11px; letter-spacing: 0.4px; text-transform: uppercase; color: #393631; }
+.booking-dialog input,
+.booking-dialog select,
+.booking-dialog textarea {
+  margin-top: 0;
+  border: 1px solid #c9c3b9;
+  border-radius: 10px;
+  padding: 12px;
+  background: white;
+  font-size: 14px;
+  color: var(--ink);
+}
+.booking-dialog textarea { resize: vertical; }
+.booking-dialog .form-note { font-size: 12px; color: var(--muted); background: var(--paper); border-left: 3px solid var(--gold); padding: 12px 14px; border-radius: 0 8px 8px 0; }
+.booking-dialog .button { width: 100%; }
+@media (max-width: 640px) {
+  .booking-dialog .form-grid { grid-template-columns: 1fr; }
+}
+@keyframes booking-pop {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.booking-dialog[open] { animation: booking-pop 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .booking-dialog[open] { animation: none; }
+}
+
+/* Floating gold booking button, stacked above the WhatsApp button on every page. */
+.floating-book {
+  position: fixed;
+  right: 22px;
+  bottom: 88px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 8px 18px 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 16px rgba(16, 16, 16, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.floating-book:hover { background: #2a2620; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(16, 16, 16, 0.24); }
+.floating-book svg { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .floating-book { right: 16px; bottom: 80px; min-height: 44px; padding: 7px 14px; font-size: 12px; }
+}
+
 /* Homepage modernization pass — scoped to body.home so every other page keeps its current look. */
 body.home { font-family: "Inter", Arial, Helvetica, sans-serif; }
 body.home :is(h1, h2, h3) { font-family: "Fraunces", Georgia, serif; }
