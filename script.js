@@ -223,6 +223,115 @@ if (
   revealElements.forEach(element => revealObserver.observe(element));
 }
 
+const portfolioPage = document.body.hasAttribute('data-portfolio-page');
+if (portfolioPage) {
+  const grid = document.querySelector('#portfolio-grid');
+  const filtersBar = document.querySelector('#portfolio-filters');
+  const statusLine = document.querySelector('#portfolio-status');
+  const fallbackFilterButtons = [
+    { label: 'All rooms', value: 'all' },
+    { label: 'Kitchens', value: 'Kitchens' },
+    { label: 'TV & media walls', value: 'TV & media walls' },
+    { label: 'Living spaces', value: 'Living spaces' },
+    { label: 'Commercial & offices', value: 'Commercial & offices' },
+    { label: 'Hospitality', value: 'Hospitality' }
+  ];
+
+  const escapeHtml = value => String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('\'', '&#39;');
+
+  const escapeAttr = value => encodeURIComponent(String(value));
+
+  let allProjects = [];
+  let activeFilter = 'all';
+
+  const applyFilter = value => {
+    activeFilter = value;
+    filtersBar.querySelectorAll('button[data-filter]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === value));
+    });
+    let count = 0;
+    grid.querySelectorAll('.portfolio-card').forEach(card => {
+      const matches = value === 'all' || card.dataset.room === value;
+      card.hidden = !matches;
+      if (matches) count++;
+    });
+    const roomLabel = value === 'all' ? 'all rooms' : value;
+    statusLine.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'} in ${roomLabel}.`;
+  };
+
+  const render = projects => {
+    grid.removeAttribute('aria-busy');
+    if (!projects.length) {
+      grid.innerHTML = '<p class="portfolio-loading">Our latest projects are being prepared. Please check back soon, or <a href="contact.html#contact">contact the studio</a>.</p>';
+      statusLine.textContent = '';
+      return;
+    }
+    grid.innerHTML = projects.map((project, index) => `
+      <article class="portfolio-card${project.orientation === 'landscape' ? ' is-landscape' : ''}" data-room="${escapeHtml(project.room_type)}">
+        <figure class="portfolio-card-image"><img src="${escapeHtml(project.image_path)}" alt="${escapeHtml(project.title)} — ${escapeHtml(project.room_type)}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async"></figure>
+        <div class="portfolio-card-copy">
+          <p class="tag">${escapeHtml(project.room_type)}</p>
+          <h2>${escapeHtml(project.title)}</h2>
+          <p>${escapeHtml(project.summary)}</p>
+          <a class="text-link" href="contact.html?service=${escapeAttr(project.room_type)}&space=${escapeAttr(project.room_type)}#contact">Discuss a similar space <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>`).join('');
+
+    const roomTypes = [...new Set(projects.map(project => project.room_type))];
+    const buttons = [
+      { label: 'All rooms', value: 'all' },
+      ...roomTypes.map(room => ({ label: room, value: room }))
+    ];
+    filtersBar.innerHTML = buttons.map(button =>
+      `<button type="button" data-filter="${escapeHtml(button.value)}" aria-pressed="false">${escapeHtml(button.label)}</button>`
+    ).join('');
+    filtersBar.hidden = false;
+    filtersBar.addEventListener('click', event => {
+      const button = event.target.closest('button[data-filter]');
+      if (button) applyFilter(button.dataset.filter);
+    });
+    applyFilter('all');
+  };
+
+  const loadFallback = () => {
+    if (grid.dataset.fallbackLoaded) return;
+    grid.dataset.fallbackLoaded = 'true';
+    render(fallbackFilterButtons.slice(1).map((room, index) => ({
+      title: room.label,
+      room_type: room.value,
+      summary: 'A recent Friendly Interiors Limited project in this room type.',
+      image_path: 'images/best tv area.jpg',
+      orientation: 'portrait'
+    })));
+  };
+
+  fetch(`${SUPABASE_URL}/rest/v1/portfolio_projects?select=title,room_type,summary,image_path,orientation,sort_order&is_published=eq.true&order=sort_order.asc,created_at.desc`, {
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Accept': 'application/json'
+    }
+  })
+    .then(response => {
+      if (!response.ok) throw new Error(`Portfolio request failed (${response.status})`);
+      return response.json();
+    })
+    .then(rows => {
+      if (!Array.isArray(rows) || !rows.length) throw new Error('No projects returned');
+      allProjects = rows;
+      render(allProjects);
+    })
+    .catch(() => {
+      grid.removeAttribute('aria-busy');
+      statusLine.textContent = 'Projects could not be loaded just now — showing a quick preview instead.';
+      loadFallback();
+    });
+}
+
 if (!document.querySelector('#booking-dialog')) {
   const bookingDialog = document.createElement('dialog');
   bookingDialog.id = 'booking-dialog';
