@@ -7,7 +7,7 @@
 - Homepage sections: hero slideshow, services, projects, process.
 - Preservation of all existing files, images, styling, and pages is a standing constraint; only homepage modernized plus owner-requested changes.
 - Full-site rebrand completed: all visible branding (header, footer, titles, studio wording, admin page, generated WhatsApp messages) reads "Friendly Interiors Limited"; social usernames/links deliberately unchanged.
-- SEO setup added: sitemap listing all six pages at friendlyinteriors.co.ke, robots file excluding the private booking-requests page. Owner pending on verifying domain in Google Search Console and submitting the sitemap.
+- SEO: sitemap listing all six pages; robots file excludes the private booking-requests page. Domain verified in Google Search Console; sitemap submission still pending.
 - Owner uploaded a QR code image for Google reviews; wants a "Leave us a Google review" scan-to-review section on homepage and contact page. QR image not yet present in project files.
 
 ## Brand personality & voice
@@ -38,7 +38,7 @@
 
 ## Open questions & assumptions
 
-- Owner to verify friendlyinteriors.co.ke in Google Search Console and submit sitemap; may need step-by-step guidance.
+- Sitemap submission in Search Console pending (owner was given steps); may also use URL inspection/request indexing to speed indexing.
 - Final placement/heading of the Google-review QR section pending; QR image must be re-uploaded before embedding.
 - Homepage modernization + photo clarity pass awaiting owner review; possible tuning of brightness or hero text contrast.
 - No build tooling or CMS inferred; no authentication or secure storage involved so far.
