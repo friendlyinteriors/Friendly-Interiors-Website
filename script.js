@@ -170,6 +170,9 @@ if (heroImages.length && heroDots.length) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const SUPABASE_URL = 'https://0ec90b57d6e95fcbda19832f.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJib2x0IiwicmVmIjoiMGVjOTBiNTdkNmU5NWZjYmRhMTk4MzJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg4ODE1NzQsImV4cCI6MTc1ODg4MTU3NH0.9I8-U0x86Ak8t2DGaIk0HfvTSLsAyzdnz-Nw00mMkKw';
+
 if (
   document.body.classList.contains('home') &&
   'IntersectionObserver' in window &&
@@ -261,6 +264,8 @@ if (!document.querySelector('#booking-dialog')) {
   document.body.append(bookingDialog);
 
   const bookingForm = bookingDialog.querySelector('#booking-form');
+  const dateInput = bookingForm.querySelector('input[name="date"]');
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
   const openBooking = () => {
     if (typeof bookingDialog.showModal === 'function') bookingDialog.showModal();
     else bookingDialog.setAttribute('open', '');
@@ -279,18 +284,52 @@ if (!document.querySelector('#booking-dialog')) {
     event.preventDefault();
     const data = new FormData(bookingForm);
     const read = name => String(data.get(name) || '').trim();
-    const message = [
-      'Hello Friendly Interiors, I would like to book a consultation.',
-      `Name: ${read('name')}`,
-      `Phone: ${read('phone')}`,
-      `Location: ${read('location')}`,
-      `Project type: ${read('service')}`,
-      `Preferred date: ${read('date')}`,
-      `Preferred time: ${read('time')}`,
-      `Notes: ${read('notes') || 'To discuss.'}`
-    ].join('\n');
-    window.open(`https://wa.me/254724507910?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
-    bookingDialog.close();
-    bookingForm.reset();
+    const payload = {
+      name: read('name'),
+      phone: read('phone'),
+      location: read('location'),
+      service: read('service'),
+      preferred_date: read('date'),
+      preferred_time: read('time'),
+      notes: read('notes') || null
+    };
+    const submitButton = bookingForm.querySelector('.button');
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
+    }
+    fetch(`${SUPABASE_URL}/rest/v1/booking_requests`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(payload)
+    })
+      .then(response => {
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      })
+      .catch(() => {})
+      .finally(() => {
+        const message = [
+          'Hello Friendly Interiors, I would like to book a consultation.',
+          `Name: ${payload.name}`,
+          `Phone: ${payload.phone}`,
+          `Location: ${payload.location}`,
+          `Project type: ${payload.service}`,
+          `Preferred date: ${payload.preferred_date}`,
+          `Preferred time: ${payload.preferred_time}`,
+          `Notes: ${payload.notes || 'To discuss.'}`
+        ].join('\n');
+        window.open(`https://wa.me/254724507910?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+        bookingDialog.close();
+        bookingForm.reset();
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = 'Send booking request <span aria-hidden="true">↗</span>';
+        }
+      });
   });
 }

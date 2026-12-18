@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking Requests | Friendly Interiors Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+<main id="main-content" class="admin-main">
+  <header class="admin-header">
+    <div>
+      <p class="eyebrow">Friendly Interiors · Studio admin</p>
+      <h1>Booking requests</h1>
+      <p class="admin-lede">Every consultation request submitted through the website, newest first. Update the status as you follow up, or open WhatsApp to reply.</p>
+    </div>
+    <a class="button" href="index.html">Back to website</a>
+  </header>
+
+  <section class="admin-toolbar" aria-label="Request filters">
+    <button type="button" class="admin-filter is-active" data-status="all">All</button>
+    <button type="button" class="admin-filter" data-status="new">New</button>
+    <button type="button" class="admin-filter" data-status="contacted">Contacted</button>
+    <button type="button" class="admin-filter" data-status="booked">Booked</button>
+    <button type="button" class="admin-filter" data-status="closed">Closed</button>
+    <button type="button" class="admin-refresh" id="admin-refresh">Refresh</button>
+  </section>
+
+  <p class="admin-status" id="admin-status" role="status">Loading requests…</p>
+
+  <div class="admin-list" id="admin-list"></div>
+</main>
+
+<script type="module">
+  const SUPABASE_URL = 'https://0ec90b57d6e95fcbda19832f.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJib2x0IiwicmVmIjoiMGVjOTBiNTdkNmU5NWZjYmRhMTk4MzJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg4ODE1NzQsImV4cCI6MTc1ODg4MTU3NH0.9I8-U0x86Ak8t2DGaIk0HfvTSLsAyzdnz-Nw00mMkKw';
+
+  const list = document.querySelector('#admin-list');
+  const statusLine = document.querySelector('#admin-status');
+  const filters = [...document.querySelectorAll('.admin-filter')];
+  let currentStatus = 'all';
+  let requests = [];
+
+  const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+
+  function statusLabel(status) {
+    return { new: 'New', contacted: 'Contacted', booked: 'Booked', closed: 'Closed' }[status] || status;
+  }
+
+  function render() {
+    const visible = currentStatus === 'all' ? requests : requests.filter(item => item.status === currentStatus);
+    if (!visible.length) {
+      list.innerHTML = '<p class="admin-empty">No requests here yet. When someone books a consultation on the website, it appears here instantly.</p>';
+      return;
+    }
+    list.innerHTML = visible.map(item => `
+      <article class="admin-card ${item.status === 'new' ? 'is-new' : ''}" data-id="${escapeHtml(item.id)}">
+        <header class="admin-card-head">
+          <div>
+            <h2>${escapeHtml(item.name)}</h2>
+            <p class="admin-meta">${escapeHtml(item.location)} · ${escapeHtml(item.service)}</p>
+          </div>
+          <span class="admin-badge admin-badge-${escapeHtml(item.status)}">${escapeHtml(statusLabel(item.status))}</span>
+        </header>
+        <dl class="admin-details">
+          <div><dt>Phone</dt><dd><a href="tel:${escapeHtml(item.phone)}">${escapeHtml(item.phone)}</a></dd></div>
+          <div><dt>Requested</dt><dd>${escapeHtml(item.preferred_date)} · ${escapeHtml(item.preferred_time)}</dd></div>
+          <div><dt>Submitted</dt><dd>${escapeHtml(new Date(item.created_at).toLocaleString())}</dd></div>
+          ${item.notes ? `<div><dt>Notes</dt><dd>${escapeHtml(item.notes)}</dd></div>` : ''}
+        </dl>
+        <footer class="admin-actions">
+          <a class="admin-wa" target="_blank" rel="noopener" href="https://wa.me/254724507910?text=${encodeURIComponent(`Hello ${item.name}, thank you for your consultation request for ${item.preferred_date} (${item.preferred_time}). When suits you for a quick call to confirm the details?`)}">Reply on WhatsApp ↗</a>
+          <label class="admin-status-edit">Status
+            <select data-status-select>
+              ${['new', 'contacted', 'booked', 'closed'].map(value => `<option value="${value}" ${value === item.status ? 'selected' : ''}>${statusLabel(value)}</option>`).join('')}
+            </select>
+          </label>
+          <button type="button" class="admin-delete" data-delete>Delete</button>
+        </footer>
+      </article>
+    `).join('');
+  }
+
+  async function load() {
+    statusLine.textContent = 'Loading requests…';
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/booking_requests?select=*&order=created_at.desc`, {
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+        }
+      });
+      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      requests = await response.json();
+      if (!Array.isArray(requests)) throw new Error('Unexpected response');
+      statusLine.textContent = requests.length
+        ? `${requests.length} request${requests.length === 1 ? '' : 's'} in total.`
+        : 'No requests yet.';
+      render();
+    } catch (error) {
+      statusLine.textContent = 'Could not load requests. Check your connection and try Refresh.';
+    }
+  }
+
+  async function updateStatus(id, status) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/booking_requests?id=eq.${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ status })
+    });
+    if (!response.ok) throw new Error(`Update failed (${response.status})`);
+  }
+
+  async function remove(id) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/booking_requests?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+    if (!response.ok) throw new Error(`Delete failed (${response.status})`);
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    currentStatus = button.dataset.status;
+    filters.forEach(other => other.classList.toggle('is-active', other === button));
+    render();
+  }));
+
+  document.querySelector('#admin-refresh').addEventListener('click', load);
+
+  list.addEventListener('change', async event => {
+    const select = event.target.closest('[data-status-select]');
+    if (!select) return;
+    const card = select.closest('.admin-card');
+    try {
+      await updateStatus(card.dataset.id, select.value);
+      const item = requests.find(entry => entry.id === card.dataset.id);
+      if (item) item.status = select.value;
+      render();
+    } catch {
+      statusLine.textContent = 'Could not update that request. Try again.';
+    }
+  });
+
+  list.addEventListener('click', async event => {
+    const button = event.target.closest('[data-delete]');
+    if (!button) return;
+    if (!window.confirm('Delete this booking request? This cannot be undone.')) return;
+    const card = button.closest('.admin-card');
+    try {
+      await remove(card.dataset.id);
+      requests = requests.filter(entry => entry.id !== card.dataset.id);
+      statusLine.textContent = `${requests.length} request${requests.length === 1 ? '' : 's'} in total.`;
+      render();
+    } catch {
+      statusLine.textContent = 'Could not delete that request. Try again.';
+    }
+  });
+
+  load();
+</script>
+</body>
+</html>
