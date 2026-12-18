@@ -228,13 +228,28 @@ if (portfolioPage) {
   const grid = document.querySelector('#portfolio-grid');
   const filtersBar = document.querySelector('#portfolio-filters');
   const statusLine = document.querySelector('#portfolio-status');
-  const fallbackFilterButtons = [
-    { label: 'All rooms', value: 'all' },
-    { label: 'Kitchens', value: 'Kitchens' },
-    { label: 'TV & media walls', value: 'TV & media walls' },
-    { label: 'Living spaces', value: 'Living spaces' },
-    { label: 'Commercial & offices', value: 'Commercial & offices' },
-    { label: 'Hospitality', value: 'Hospitality' }
+  const fallbackProjects = [
+    {
+      title: 'Living room installation in progress',
+      room_type: 'Living spaces',
+      summary: 'A living room taking shape on site, with measured positioning, ceiling details and fitted elements coordinated for the final finish.',
+      image_path: 'images/f8.jpg',
+      orientation: 'portrait'
+    },
+    {
+      title: 'Kitchen installation in progress',
+      room_type: 'Kitchens',
+      summary: 'A tiled kitchen installation being checked on site as the team brings the cabinetry, surfaces and final details together.',
+      image_path: 'images/f9.jpg',
+      orientation: 'portrait'
+    },
+    {
+      title: 'Feature wall installation',
+      room_type: 'TV & media walls',
+      summary: 'A statement feature wall being installed with layered stone-look material and warm detailing to anchor the room.',
+      image_path: 'images/f10.jpg',
+      orientation: 'portrait'
+    }
   ];
 
   const escapeHtml = value => String(value)
@@ -301,13 +316,7 @@ if (portfolioPage) {
   const loadFallback = () => {
     if (grid.dataset.fallbackLoaded) return;
     grid.dataset.fallbackLoaded = 'true';
-    render(fallbackFilterButtons.slice(1).map((room, index) => ({
-      title: room.label,
-      room_type: room.value,
-      summary: 'A recent Friendly Interiors Limited project in this room type.',
-      image_path: 'images/best tv area.jpg',
-      orientation: 'portrait'
-    })));
+    render(fallbackProjects);
   };
 
   fetch(`${SUPABASE_URL}/rest/v1/portfolio_projects?select=title,room_type,summary,image_path,orientation,sort_order&is_published=eq.true&order=sort_order.asc,created_at.desc`, {
