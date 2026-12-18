@@ -1086,7 +1086,7 @@ nav a[aria-current="page"] { color: var(--gold-light); border-bottom: 1px solid 
   backdrop-filter: blur(5px);
 }
 .hero-card::after {
-  content: "FRIENDLY INTERIORS / PROJECT PLANNERS";
+  content: "FRIENDLY INTERIORS / LIMITED";
   display: block;
   margin-top: 34px;
   color: rgba(249, 219, 122, .72);
