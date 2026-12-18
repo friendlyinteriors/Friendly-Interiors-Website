@@ -2,44 +2,44 @@
 
 ## Product intent & audience
 
-- Project: "Friendly Interiors" — imported static website for an interior design business.
+- Project: "Friendly Interiors Limited" (rebranded from "Friendly Interiors & Project Planners") — imported static website for an interior design business.
 - Pages: `index.html` (homepage), `services.html`, `projects.html`, `studio.html`, `contact.html`.
 - Homepage sections: hero slideshow, services, projects, process.
 - Site must be viewable in Bolt Preview with `index.html` as homepage; preservation of all existing files, images, styling, and pages is a standing constraint.
 - Owner modernized the homepage only; other pages untouched.
-- Owner later uploaded a QR code image identified as their Google review link; wants a "Leave us a Google review" section so visitors can scan it, planned for homepage and contact page with mobile-friendly layout. QR image not yet present in project files; awaiting re-upload before adding.
+- Full-site rebrand completed: all visible branding (header, footer/copyright, page titles/descriptions, studio wording, decorative brand text, admin page, generated WhatsApp messages) now reads "Friendly Interiors Limited"; old "Project Planners" wording removed. Social usernames/links deliberately unchanged (existing account addresses).
+- Owner uploaded a QR code image for their Google review link; wants a "Leave us a Google review" section (scan-to-review) on homepage and contact page, mobile-friendly. QR image not yet present in project files; awaiting re-upload.
 
 ## Brand personality & voice
 
 - Friendly, approachable tone consistent with the name; refined, editorial, professional interior-design presentation.
-- Photography is central to the brand feel — owner wants it crisp and vibrant, not moody/darkened.
+- Photography is central to the brand feel — crisp and vibrant, not moody/darkened.
 
 ## Visual design & UX direction
 
 - Base palette: warm ivory/gold with serif headings.
-- Homepage typography: Fraunces (headings/numerals) + Inter (body), homepage-only; homepage marked via class/attribute so all modernization CSS is homepage-scoped.
-- Applied homepage upgrades (homepage-scoped CSS appended after existing styles + small script additions):
-  - Cinematic hero: near full-screen, centered copy, graded light overlay, slow Ken Burns zoom-pan on slideshow images; overlay lightened so photos read bright while headline stays legible.
-  - Refined cards (service/project/process/metric): hover lift, gold border glow, deeper shadow; project titles draw a gold underline on hover.
-  - Scroll-in reveals with staggered delays for same-row items.
-  - All animations respect `prefers-reduced-motion` and run only on the homepage.
-- Photo treatment: legacy styling muted/desaturated photos with darkening wash; neutralized on homepage via appended override pass — full color/brightness, slight clarity boost, no darkening overlay, hover zoom retained, hero imagery no longer shaded.
-- Static multi-page site with shared `style.css` and `script.js`; `images/` holds all photography — no modifications to files themselves.
+- Homepage typography: Fraunces (headings/numerals) + Inter (body), homepage-only; homepage marked via class/attribute so modernization CSS is homepage-scoped.
+- Applied homepage upgrades (homepage-scoped appended CSS + small scripts):
+  - Cinematic hero: near full-screen, centered copy, light graded overlay, slow Ken Burns zoom-pan; photos stay bright while headline remains legible.
+  - Refined cards (service/project/process/metric): hover lift, gold border glow, deeper shadow; gold underline on project titles on hover.
+  - Staggered scroll-in reveals for same-row items.
+  - All animations respect `prefers-reduced-motion`, homepage only.
+- Photo treatment: legacy muted/darkened photo styling neutralized on homepage via appended overrides — full color/brightness, slight clarity boost, no darkening overlay, hover zoom retained.
+- Static multi-page site with shared `style.css` and `script.js`; `images/` holds all photography — files themselves unmodified.
 - Navigation: Services, Projects, Our Studio, Contact. Light JS interactions only.
-- Any review-QR section should follow the same homepage-scoped, appended-override pattern and match the ivory/gold aesthetic.
+- Review-QR section should follow the same homepage-scoped appended-override pattern, ivory/gold aesthetic.
 
 ## Decisions, constraints & rationale
 
 - Plain static HTML/CSS/JS — no build step, no framework.
-- Preview required a minimal `package.json` plus a preview server tool — the only two additions permitted.
-- Do not modify, delete, overwrite, or redesign any pre-existing content, images, styling, or pages other than the homepage upgrade.
-- All changes are homepage-scoped, layered as appended override passes rather than editing existing rules (minimizes risk to other pages).
-- Prefer appending new override passes for each visual adjustment; never edit existing rules directly.
+- Preview required minimal `package.json` plus a preview server tool — only additions permitted.
+- Do not modify, delete, overwrite, or redesign pre-existing content, images, styling, or pages beyond the homepage upgrade and owner-requested changes (e.g., rebrand).
+- All styling changes are homepage-scoped, layered as appended override passes; never edit existing rules directly.
+- Rebrand done via text replacement across pages while preserving unrelated content and social links.
 
 ## Open questions & assumptions
 
-- Which page(s) should host the Google-review QR section — homepage plus contact, or contact only; exact placement/heading pending owner confirmation.
-- QR image must be re-uploaded into project files before it can be embedded.
-- Homepage modernization + photo clarity pass complete pending owner review; possible tuning of photo brightness or hero text contrast.
-- No build tooling or CMS inferred; confirm if the owner later wants dynamic features.
+- Final placement/heading of the Google-review QR section (homepage + contact vs contact only) pending owner confirmation; QR image must be re-uploaded before embedding.
+- Homepage modernization + photo clarity pass awaiting owner review; possible tuning of brightness or hero text contrast.
+- No build tooling or CMS inferred; confirm if owner later wants dynamic features.
 - No authentication or secure storage involved so far.
