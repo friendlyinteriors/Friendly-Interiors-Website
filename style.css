@@ -1369,6 +1369,37 @@ html { scroll-padding-top: 124px; }
   .admin-delete { margin-left: 0; }
 }
 
+/* Admin lock screen: keeps client contact details behind a passcode. */
+.admin-lock {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(circle at top, rgba(232, 182, 62, 0.14), transparent 32%),
+    var(--paper);
+}
+.admin-lock-panel {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 14px;
+  background: white;
+  border: 1px solid rgba(223, 207, 170, 0.9);
+  border-radius: 18px;
+  padding: clamp(28px, 6vw, 42px);
+  box-shadow: 0 24px 60px rgba(16, 16, 16, 0.12);
+}
+.admin-lock-panel h1 { font-size: clamp(26px, 4vw, 32px); letter-spacing: -0.02em; }
+.admin-lock-panel input {
+  margin-top: 4px;
+  border: 1px solid #c9c3b9;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+}
+.admin-lock-panel .button { width: 100%; }
+.admin-lock-error { color: #9a3b2e; font-size: 13px; }
+
 /* Homepage modernization pass — scoped to body.home so every other page keeps its current look. */
 body.home { font-family: "Inter", Arial, Helvetica, sans-serif; }
 body.home :is(h1, h2, h3) { font-family: "Fraunces", Georgia, serif; }

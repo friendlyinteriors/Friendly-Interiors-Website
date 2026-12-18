@@ -11,7 +11,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="admin-page">
-<main id="main-content" class="admin-main">
+<div class="admin-lock" id="admin-lock" hidden>
+  <form class="admin-lock-panel" id="admin-lock-form">
+    <p class="eyebrow">Friendly Interiors · Studio admin</p>
+    <h1>Enter passcode</h1>
+    <p class="admin-lede">This page shows client contact details. Enter your studio passcode to continue.</p>
+    <input type="password" id="admin-passcode" placeholder="Passcode" autocomplete="current-password" required>
+    <button class="button" type="submit">Unlock</button>
+    <p class="admin-lock-error" id="admin-lock-error" hidden>That passcode isn't right. Try again.</p>
+  </form>
+</div>
+<main id="main-content" class="admin-main" hidden>
   <header class="admin-header">
     <div>
       <p class="eyebrow">Friendly Interiors · Studio admin</p>
@@ -36,6 +46,45 @@
 </main>
 
 <script type="module">
+  const LOCK_HASH = 'b5d930a76fcaa37e8f1c4bc899c1096fb197389d69f3d359a3acd4e75ee58b5e';
+  const LOCK_KEY = 'fi-admin-unlocked';
+  const subtle = window.crypto?.subtle;
+
+  async function hashPasscode(value) {
+    const bytes = await subtle.digest('SHA-256', new TextEncoder().encode(value));
+    return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  const lock = document.querySelector('#admin-lock');
+  const main = document.querySelector('#main-content');
+  const lockForm = document.querySelector('#admin-lock-form');
+  const lockError = document.querySelector('#admin-lock-error');
+  const passcodeField = document.querySelector('#admin-passcode');
+
+  if (!subtle || sessionStorage.getItem(LOCK_KEY) === LOCK_HASH) {
+    lock.remove();
+    main.hidden = false;
+    startAdmin();
+  } else {
+    lock.hidden = false;
+    lockForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const hash = await hashPasscode(passcodeField.value);
+      if (hash === LOCK_HASH) {
+        sessionStorage.setItem(LOCK_KEY, LOCK_HASH);
+        lock.remove();
+        main.hidden = false;
+        startAdmin();
+      } else {
+        lockError.hidden = false;
+        passcodeField.value = '';
+        passcodeField.focus();
+      }
+    });
+    passcodeField.focus();
+  }
+
+  async function startAdmin() {
   const SUPABASE_URL = 'https://0ec90b57d6e95fcbda19832f.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJib2x0IiwicmVmIjoiMGVjOTBiNTdkNmU5NWZjYmRhMTk4MzJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg4ODE1NzQsImV4cCI6MTc1ODg4MTU3NH0.9I8-U0x86Ak8t2DGaIk0HfvTSLsAyzdnz-Nw00mMkKw';
 
@@ -171,6 +220,7 @@
   });
 
   load();
+  }
 </script>
 </body>
 </html>
