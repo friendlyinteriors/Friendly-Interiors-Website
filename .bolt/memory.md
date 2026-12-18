@@ -2,44 +2,43 @@
 
 ## Product intent & audience
 
-- Project: "Friendly Interiors Limited" (rebranded from "Friendly Interiors & Project Planners") — imported static website for an interior design business.
-- Pages: `index.html` (homepage), `services.html`, `projects.html`, `studio.html`, `contact.html`.
+- Project: "Friendly Interiors Limited" — static website for an interior design business, domain friendlyinteriors.co.ke.
+- Six pages: Home (`index.html`, homepage), Services, Portfolio, Projects, Studio, Contact, plus a private booking-requests page excluded from search indexing.
 - Homepage sections: hero slideshow, services, projects, process.
-- Site must be viewable in Bolt Preview with `index.html` as homepage; preservation of all existing files, images, styling, and pages is a standing constraint.
-- Owner modernized the homepage only; other pages untouched.
-- Full-site rebrand completed: all visible branding (header, footer/copyright, page titles/descriptions, studio wording, decorative brand text, admin page, generated WhatsApp messages) now reads "Friendly Interiors Limited"; old "Project Planners" wording removed. Social usernames/links deliberately unchanged (existing account addresses).
-- Owner uploaded a QR code image for their Google review link; wants a "Leave us a Google review" section (scan-to-review) on homepage and contact page, mobile-friendly. QR image not yet present in project files; awaiting re-upload.
+- Preservation of all existing files, images, styling, and pages is a standing constraint; only homepage modernized plus owner-requested changes.
+- Full-site rebrand completed: all visible branding (header, footer, titles, studio wording, admin page, generated WhatsApp messages) reads "Friendly Interiors Limited"; social usernames/links deliberately unchanged.
+- SEO setup added: sitemap listing all six pages at friendlyinteriors.co.ke, robots file excluding the private booking-requests page. Owner pending on verifying domain in Google Search Console and submitting the sitemap.
+- Owner uploaded a QR code image for Google reviews; wants a "Leave us a Google review" scan-to-review section on homepage and contact page. QR image not yet present in project files.
 
 ## Brand personality & voice
 
-- Friendly, approachable tone consistent with the name; refined, editorial, professional interior-design presentation.
-- Photography is central to the brand feel — crisp and vibrant, not moody/darkened.
+- Friendly, approachable tone; refined, editorial, professional interior-design presentation.
+- Photography is central — crisp and vibrant, never moody/darkened.
 
 ## Visual design & UX direction
 
 - Base palette: warm ivory/gold with serif headings.
-- Homepage typography: Fraunces (headings/numerals) + Inter (body), homepage-only; homepage marked via class/attribute so modernization CSS is homepage-scoped.
-- Applied homepage upgrades (homepage-scoped appended CSS + small scripts):
-  - Cinematic hero: near full-screen, centered copy, light graded overlay, slow Ken Burns zoom-pan; photos stay bright while headline remains legible.
-  - Refined cards (service/project/process/metric): hover lift, gold border glow, deeper shadow; gold underline on project titles on hover.
-  - Staggered scroll-in reveals for same-row items.
-  - All animations respect `prefers-reduced-motion`, homepage only.
-- Photo treatment: legacy muted/darkened photo styling neutralized on homepage via appended overrides — full color/brightness, slight clarity boost, no darkening overlay, hover zoom retained.
-- Static multi-page site with shared `style.css` and `script.js`; `images/` holds all photography — files themselves unmodified.
-- Navigation: Services, Projects, Our Studio, Contact. Light JS interactions only.
-- Review-QR section should follow the same homepage-scoped appended-override pattern, ivory/gold aesthetic.
+- Homepage typography: Fraunces (headings/numerals) + Inter (body), homepage-only, scoped via class/attribute.
+- Homepage upgrades (scoped appended CSS + small scripts):
+  - Cinematic near full-screen hero, centered copy, light graded overlay, slow Ken Burns zoom-pan.
+  - Refined cards with hover lift, gold border glow, deeper shadow; gold underline on project titles.
+  - Staggered scroll-in reveals; all animations respect `prefers-reduced-motion`.
+- Photo treatment: legacy muted/darkened styling neutralized on homepage — full color/brightness, slight clarity boost, no darkening overlay, hover zoom retained.
+- Shared `style.css` and `script.js`; `images/` holds photography — files unmodified.
+- Navigation: Services, Projects, Our Studio, Contact; light JS interactions only.
+- Review-QR section should follow the homepage-scoped appended-override pattern with ivory/gold aesthetic.
 
 ## Decisions, constraints & rationale
 
-- Plain static HTML/CSS/JS — no build step, no framework.
-- Preview required minimal `package.json` plus a preview server tool — only additions permitted.
-- Do not modify, delete, overwrite, or redesign pre-existing content, images, styling, or pages beyond the homepage upgrade and owner-requested changes (e.g., rebrand).
-- All styling changes are homepage-scoped, layered as appended override passes; never edit existing rules directly.
-- Rebrand done via text replacement across pages while preserving unrelated content and social links.
+- Plain static HTML/CSS/JS — no build step, no framework; only `package.json` plus a preview server tool permitted.
+- Never modify pre-existing content, images, styling, or pages beyond the homepage upgrade and owner-requested changes.
+- All styling changes homepage-scoped as appended override passes; existing rules never edited directly.
+- Rebrand done via text replacement while preserving unrelated content and social links.
+- SEO files configured around the real domain; booking-requests page deliberately excluded from indexing.
 
 ## Open questions & assumptions
 
-- Final placement/heading of the Google-review QR section (homepage + contact vs contact only) pending owner confirmation; QR image must be re-uploaded before embedding.
+- Owner to verify friendlyinteriors.co.ke in Google Search Console and submit sitemap; may need step-by-step guidance.
+- Final placement/heading of the Google-review QR section pending; QR image must be re-uploaded before embedding.
 - Homepage modernization + photo clarity pass awaiting owner review; possible tuning of brightness or hero text contrast.
-- No build tooling or CMS inferred; confirm if owner later wants dynamic features.
-- No authentication or secure storage involved so far.
+- No build tooling or CMS inferred; no authentication or secure storage involved so far.
